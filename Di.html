@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Di ❤️</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            overflow:hidden;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#ffd6e8,#ffc3d7,#ffe9f1,#ffd1dc);
+        }
+
+        /* ---------- фон ---------- */
+
+        .background{
+            position:absolute;
+            width:100%;
+            height:100%;
+            overflow:hidden;
+        }
+
+        .float{
+            position:absolute;
+            bottom:-80px;
+            font-size:30px;
+            animation:floatUp linear infinite;
+            opacity:0.8;
+        }
+
+        @keyframes floatUp{
+            0%{transform:translateY(0);opacity:0;}
+            20%{opacity:1;}
+            100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}
+        }
+
+        /* ---------- кнопка ---------- */
+
+        #btn{
+            position:absolute;
+            z-index:10;
+            padding:20px 50px;
+            border:none;
+            border-radius:60px;
+            font-size:28px;
+            font-weight:bold;
+            color:white;
+            background:linear-gradient(45deg,#ff4f93,#ff7db0);
+            cursor:pointer;
+            box-shadow:0 0 25px hotpink;
+            animation:pulse 2s infinite;
+            transition:0.3s;
+        }
+
+        #btn:hover{transform:scale(1.08);}
+
+        @keyframes pulse{
+            50%{transform:scale(1.05);box-shadow:0 0 45px deeppink;}
+        }
+
+        /* ---------- контейнер ---------- */
+
+        #container{
+            opacity:0;
+            transform:scale(0.2);
+            transition:1s ease;
+            position:relative;
+        }
+
+        /* ---------- сердце ---------- */
+
+        .heart{
+            width:360px;
+            height:360px;
+            background:#ff3f7f;
+            position:relative;
+            transform:rotate(-45deg);
+            box-shadow:0 0 40px rgba(255,0,120,0.4);
+            animation:beat 2s infinite;
+        }
+
+        .heart::before,
+        .heart::after{
+            content:"";
+            position:absolute;
+            width:360px;
+            height:360px;
+            background:#ff3f7f;
+            border-radius:50%;
+        }
+
+        .heart::before{top:-180px;}
+        .heart::after{left:180px;}
+
+        @keyframes beat{
+            50%{transform:rotate(-45deg) scale(1.05);}
+        }
+
+        /* ---------- ТЕКСТ (центр + без наклона) ---------- */
+
+        .message{
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%, -50%);
+            width:260px;
+
+            text-align:center;
+            color:white;
+            font-size:22px;
+            font-weight:bold;
+            line-height:1.5;
+        }
+
+        /* курсор печати */
+        .cursor{
+            display:inline-block;
+            animation:blink 0.8s infinite;
+        }
+
+        @keyframes blink{
+            50%{opacity:0;}
+        }
+
+        /* ---------- подпись ---------- */
+
+        .signature{
+            position:absolute;
+            bottom:20px;
+            right:25px;
+            color:white;
+            font-size:32px;
+            font-weight:bold;
+            text-shadow:0 0 10px hotpink;
+        }
+
+        /* ---------- фон ---------- */
+
+    </style>
+</head>
+
+<body>
+
+<div class="background" id="bg"></div>
+
+<button id="btn">Tap Here 🥹</button>
+
+<div id="container">
+
+    <div class="heart"></div>
+
+    <div class="message">
+        <span id="text"></span><span class="cursor">|</span>
+    </div>
+
+</div>
+
+<div class="signature">G&lt;3</div>
+
+<script>
+
+    // ---------- фон ----------
+    const bg = document.getElementById("bg");
+    const emojis = ["❤️","💕","💖","🌹","🌸","🧸","💗","🌷"];
+
+    for(let i=0;i<90;i++){
+        const el = document.createElement("div");
+        el.className = "float";
+        el.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left = Math.random()*100 + "%";
+        el.style.fontSize = (18 + Math.random()*25) + "px";
+        el.style.animationDuration = (6 + Math.random()*10) + "s";
+        bg.appendChild(el);
+    }
+
+    // ---------- текст ----------
+    const fullText =
+        `Di,
+
+I'm really glad I got to know you,
+and I definitely wouldn't want us to stop communicating. ❤️`;
+
+    let i = 0;
+
+    function typeText(){
+        if(i < fullText.length){
+            document.getElementById("text").innerHTML += fullText.charAt(i);
+            i++;
+            setTimeout(typeText, 40);
+        }
+    }
+
+    // ---------- старт ----------
+    document.getElementById("btn").onclick = function(){
+        this.style.display = "none";
+
+        const c = document.getElementById("container");
+        c.style.opacity = "1";
+        c.style.transform = "scale(1)";
+
+        setTimeout(typeText, 600);
+    };
+
+</script>
+
+</body>
+</html>
